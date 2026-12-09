@@ -8,7 +8,15 @@ The project keeps the familiar WhatsApp voice-message workflow while replacing t
 
 **Current validated version: v2.0.5**
 
+> Use the download below for v2.0.5. GitHub’s Releases tab still lists v2.0.1 as “Latest”; those older ZIPs do not include the current media compatibility fix.
+
 [Download current v2.0.5 source ZIP](https://github.com/DNA3301/WA-HQ-PTT/archive/refs/heads/main.zip) · [Project website](https://dna3301.github.io/WA-HQ-PTT/) · [Repository](https://github.com/DNA3301/WA-HQ-PTT)
+
+### Is this the problem you have?
+
+Record the same short sentence in Windows Sound Recorder and in a WhatsApp Desktop voice note, using the same microphone. If the Windows recording is clear but the WhatsApp note sounds muffled, robotic, or compressed, WA-HQ-PTT is designed for that case. If both recordings sound bad, check the selected input and microphone settings first. This tool changes **outgoing voice notes**, not calls, playback volume, or recordings made on a phone.
+
+WA-HQ-PTT is an unofficial Windows tool. It enables local WebView2 debugging while installed. Read the [security notes](docs/SECURITY.md) before installing; use `DISINSTALLA.cmd` to remove it and restore the previous setting.
 
 ### October 21 compatibility fix: Send failed / prepRawMedia
 
@@ -254,6 +262,8 @@ Original WA-HQ-PTT code is released under the [MIT License](LICENSE), copyright 
 ## Italiano
 
 WA-HQ-PTT è un workaround gratuito e open source per chi sente i vocali WhatsApp Desktop su PC molto più ovattati, compressi o gracchianti rispetto allo stesso microfono usato in altre applicazioni.
+
+[Scarica la v2.0.5 per Windows](https://github.com/DNA3301/WA-HQ-PTT/archive/refs/heads/main.zip). Se il microfono si sente bene nel Registratore di suoni di Windows ma i vocali WhatsApp sono ovattati, metallici o distorti, questo è il caso per cui è pensato il fix. Non cambia l’audio delle chiamate. Prima di installare, leggi le [note sulla sicurezza](docs/SECURITY.md).
 
 La v2.0.5 mantiene la registrazione HQ a 128 kbps e usa OGG/Opus 48 kHz mono per l'invio PTT. La compatibilità iPhone è stata risolta mantenendo intatta la qualità audio e aggiornando il livello WA-JS usato per preparare e inviare il media.
 
