@@ -1,0 +1,77 @@
+--- a/src/chat/functions/prepareLinkPreview.ts
++++ b/src/chat/functions/prepareLinkPreview.ts
+@@ -14,18 +14,7 @@
+  * limitations under the License.
+  */
+ 
+-import * as loader from '../../loader';
+-import {
+-  fetchRemoteLinkPreviewData,
+-  generateThumbnailLinkPreviewData,
+-} from '../../util/linkPreview';
+-import { wrapModuleFunction } from '../../whatsapp/exportModule';
+-import {
+-  fetchLinkPreview,
+-  findFirstWebLink,
+-  genMinimalLinkPreview,
+-  getABPropConfigValue,
+-} from '../../whatsapp/functions';
++import { fetchLinkPreview, findFirstWebLink } from '../../whatsapp/functions';
+ import { RawMessage } from '..';
+ 
+ export interface LinkPreviewOptions {
+@@ -104,52 +93,3 @@
+ 
+   return message;
+ }
+-
+-loader.onFullReady(() => {
+-  wrapModuleFunction(getABPropConfigValue, (func, ...args) => {
+-    const [key] = args;
+-    switch (key) {
+-      case 'link_preview_wait_time':
+-        return 7;
+-    }
+-    return func(...args);
+-  });
+-
+-  wrapModuleFunction(genMinimalLinkPreview, async (func, ...args) => {
+-    const [uri] = args;
+-
+-    const url = typeof uri === 'string' ? uri : uri.url;
+-
+-    // eslint-disable-next-line no-async-promise-executor
+-    return new Promise(async (resolve) => {
+-      try {
+-        const previewData = await fetchRemoteLinkPreviewData(url);
+-
+-        if (!previewData) {
+-          throw new Error(`preview not found for ${url}`);
+-        }
+-
+-        const { imageUrl, ...data } = previewData;
+-
+-        let thumbnailData: any = {};
+-        if (imageUrl) {
+-          thumbnailData = await generateThumbnailLinkPreviewData(
+-            imageUrl
+-          ).catch(() => null);
+-        }
+-
+-        const result = {
+-          url: url,
+-          data: {
+-            ...data,
+-            ...thumbnailData,
+-          },
+-        };
+-
+-        resolve(result);
+-      } catch (_error) {
+-        resolve(await func(...args));
+-      }
+-    });
+-  });
+-});
+
+
