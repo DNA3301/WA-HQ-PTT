@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="jeAFPLjx0E2qKbqiMVndKHZ_Pr3GvwK0ncM7Z602g6o">
-  <title>Fix WhatsApp Desktop Microphone &amp; Voice Quality | WA-HQ-PTT</title>
-  <meta name="description" content="WA-HQ-PTT v2.0.5 fixes muffled WhatsApp Desktop voice messages on Windows with a local HQ OGG/Opus PTT pipeline verified on Android and iPhone recipients.">
+  <title>Muffled WhatsApp Desktop Voice Notes on Windows? | WA-HQ-PTT</title>
+  <meta name="description" content="Mic sounds clear in other apps but WhatsApp Desktop voice notes sound muffled or distorted? Check whether this free, open-source Windows workaround fits.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#071b19">
   <link rel="canonical" href="https://dna3301.github.io/WA-HQ-PTT/">
@@ -47,7 +47,7 @@
         <div>
           <p class="eyebrow">v2.0.5 · Free · Open source · Windows</p>
           <h1>Fix Poor WhatsApp Desktop Voice Message Quality on Windows</h1>
-          <p class="lead">Keep the normal WhatsApp microphone workflow while replacing the degraded recording path with a local HQ OGG/Opus pipeline.</p>
+          <p class="lead">Does your mic sound clear in Windows Sound Recorder or Discord, but muffled, robotic, or compressed in WhatsApp voice notes? WA-HQ-PTT is a free Windows workaround for that problem.</p>
           <p>v2.0.5 preserves the 128 kbps HQ profile. Current source also includes the October 21 WA-JS 4.7.1 fix for Send failed / prepRawMedia on WhatsApp Beta.</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/DNA3301/WA-HQ-PTT/archive/refs/heads/main.zip">Download v2.0.5</a>
@@ -117,6 +117,8 @@
 
     <section class="section" id="faq"><div class="shell narrow">
       <p class="section-label">FAQ</p><h2>Common questions</h2>
+      <details><summary>How can I tell if this fix applies to me?</summary><p>Record the same short sentence in Windows Sound Recorder and in a WhatsApp Desktop voice note using the same microphone. If only the WhatsApp note sounds worse, this tool may help. If both sound bad, check the selected input and microphone settings first. WA-HQ-PTT changes outgoing voice notes, not calls or playback volume.</p></details>
+      <details><summary>Which ZIP is current, and how do I undo the install?</summary><p>Use the v2.0.5 download on this page. GitHub’s Releases tab still marks the older v2.0.1 as Latest. The helper enables local WebView2 debugging; review the <a href="https://github.com/DNA3301/WA-HQ-PTT/blob/main/docs/SECURITY.md">security notes</a> before installation. Run <code>DISINSTALLA.cmd</code> to remove the helper and restore the previous setting.</p></details>
       <details><summary>How do I know HQ mode is active?</summary><p>The WA-HQ-PTT recording status and custom cancel/trash control must appear. If the normal WhatsApp recorder appears instead, restart or repair the helper before testing quality.</p></details>
       <details><summary>Are recordings uploaded to another server?</summary><p>No project-owned audio server is used. Capture and FFmpeg conversion are local; the finished PTT is handed to WhatsApp for normal delivery.</p></details>
       <details><summary>How do I fix Send failed / prepRawMedia on WhatsApp Beta?</summary><p>Download the current source ZIP, run INSTALLA.cmd, then completely quit and reopen WhatsApp. Current source pins WA-JS 4.7.1 with the media-preparation fix; the HQ audio profile is preserved.</p></details>
@@ -124,7 +126,8 @@
     </div></section>
 
     <section class="section muted-section" lang="it"><div class="shell narrow">
-      <p class="section-label">In italiano</p><h2>Vocali WhatsApp Desktop ovattati o compressi?</h2>
+      <p class="section-label">In italiano</p><h2>Vocali WhatsApp Desktop ovattati o distorti su Windows?</h2>
+      <p>Se il microfono si sente bene nel Registratore di suoni di Windows ma male nei vocali WhatsApp da PC, prova a confrontare due registrazioni della stessa frase. Il fix riguarda i messaggi vocali inviati da PC, non le chiamate. <a href="#installation">Scarica WA-HQ-PTT v2.0.5 e vedi come installarlo</a>.</p>
       <p>WA-HQ-PTT v2.0.5 usa un percorso locale HQ OGG/Opus a 48 kHz mono e 128 kbps di default. La compatibilità iPhone è stata corretta senza abbassare la qualità che funzionava correttamente su Android.</p>
       <p>Durante la registrazione devono comparire lo stato WA-HQ-PTT e il pulsante cestino/annulla: se non compaiono, non stai usando il percorso HQ.</p>
     </div></section>
